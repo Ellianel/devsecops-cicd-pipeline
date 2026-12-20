@@ -1,8 +1,8 @@
-name: CI
+name: DevSecOps CI
 
 on:
   push:
-    branches: [ main, "feat/**", "fix/**", "docs/**" ]
+    branches: [ main, "feat/**", "fix/**", "docs/**", "exp/**" ]
   pull_request:
     branches: [ main ]
 
@@ -12,13 +12,17 @@ permissions:
 jobs:
   build-test-docker:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
       - name: Pobierz kod repozytorium
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: Skonfiguruj .NET SDK z global.json
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
         with:
           global-json-file: global.json
 
@@ -32,8 +36,9 @@ jobs:
         run: dotnet test HelpDesk.sln --no-build --configuration Release --verbosity normal
 
       - name: Zbuduj obraz kontenera Docker (WN-11)
-        run: >
-          docker build
-          --build-arg APP_VERSION=1.0.0
-          --build-arg APP_COMMIT=${{ github.sha }}
-          -t helpdesk-it:ci .
+        run: |
+          docker build \
+            --build-arg APP_VERSION=1.0.0 \
+            --build-arg APP_COMMIT=${{ github.sha }} \
+            -t helpdesk-it:ci .
+          docker image inspect --format='Image ID: {{.Id}}' helpdesk-it:ci

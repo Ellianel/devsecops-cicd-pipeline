@@ -1,0 +1,1 @@
+id_uruchomienia;id_przypadku;data_utc;commit;digest_obrazu;narzedzie;wersja_narzedzia;wersja_regul;metadane_bazy;stan_wykonania;wykrycie_badanego_problemu;id_zgloszenia;ocena_tp_fp_nierozstrzygniete;oczekiwana_decyzja;rzeczywista_decyzja;przyczyna_decyzji;raport;weryfikacja_reczna;uwagi

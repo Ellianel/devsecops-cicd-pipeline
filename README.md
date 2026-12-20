@@ -2,11 +2,17 @@
 > Niniejsze repozytorium stanowi samodzielną bazę badawczą dla pracy inżynierskiej pt. *„Projekt i implementacja potoku CI/CD z automatycznymi kontrolami bezpieczeństwa dla aplikacji konteneryzowanych oraz ocena skuteczności wykrywania podatności”* (autor: Michał Niekłań).  
 > Zamieszczona aplikacja referencyjna **HelpDesk IT** (.NET 10, ASP.NET Core MVC) pochodzi z projektu przedmiotowego realizowanego wspólnie przez **Michała Niekłania** i **Marcina Szychtę** (repozytorium źródłowe: `Ellianel/HelpDesk-IT`, zamrożony snapshot z commitu `0969b72` / `.NET 10.0.16`). Aplikacja służy wyłącznie jako kontrolowany obiekt badań dla potoku CI/CD i nie stanowi głównego wkładu własnego niniejszej pracy.
 >
+> **Struktura badawcza DevSecOps w repozytorium:**
+> - **Punkt bazowy:** tag `baseline-v1.0.0` (commit `1edab60`, format `sha256`).
+> - **Potok bazowy (utwardzony — Faza 1):** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — przypinanie akcji po 40-znakowych SHA commitów, `persist-credentials: false`, minimalne uprawnienia `contents: read`, wyzwalanie także dla gałęzi badawczych `exp/**`.
+> - **Szablony badawcze:** [`badania/`](badania/README.md) (`katalog-przypadkow.csv`, `wyniki.csv`, `czasy.csv`).
+> - **Polityka bezpieczeństwa i izolacja eksperymentów:** [`SECURITY.md`](SECURITY.md).
+>
 > ---
 
 # HelpDesk IT
 
-[![CI](https://github.com/Ellianel/HelpDesk-IT/actions/workflows/ci.yml/badge.svg)](https://github.com/Ellianel/HelpDesk-IT/actions/workflows/ci.yml)
+[![DevSecOps CI](https://github.com/Ellianel/devsecops-cicd-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/Ellianel/devsecops-cicd-pipeline/actions/workflows/ci.yml)
 ![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4)
 ![Wersja](https://img.shields.io/badge/wersja-v1.0.0-0A7E3B)
 ![Licencja MIT](https://img.shields.io/badge/licencja-MIT-blue)
