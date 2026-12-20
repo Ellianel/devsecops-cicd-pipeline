@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Panel administracyjny";
+}
+
+<section aria-labelledby="admin-heading">
+  <h1 id="admin-heading">Panel administracyjny</h1>
+  <p class="muted">Sama rola Administrator służy do zarządzania kontami, rolami i słownikiem kategorii — bez wglądu w treść zgłoszeń.</p>
+
+  <div class="kpi-grid">
+    <a class="kpi-card kpi-card-link" asp-controller="Users" asp-action="Index">
+      <span class="badge badge-new">Konta</span>
+      <div class="kpi-value">@ViewData["UsersCount"]</div>
+      <div class="kpi-action">Zarządzaj kontami i rolami →</div>
+    </a>
+    <a class="kpi-card kpi-card-link" asp-controller="Categories" asp-action="Index">
+      <span class="badge badge-resolved">Kategorie</span>
+      <div class="kpi-value">@ViewData["ActiveCategoriesCount"]</div>
+      <div class="kpi-action">Zarządzaj słownikiem kategorii →</div>
+    </a>
+  </div>
+</section>

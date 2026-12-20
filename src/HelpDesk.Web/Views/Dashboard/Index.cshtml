@@ -1,0 +1,40 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Pulpit";
+}
+
+<section aria-labelledby="dash-heading">
+  <div class="page-header">
+    <div>
+      <h1 id="dash-heading">Pulpit — @Model.DisplayName</h1>
+      <p class="muted">
+        Role: <strong>@string.Join(", ", Model.Roles)</strong> •
+        Zakres: @(Model.IsAllOrganizationScope ? "wszystkie zgłoszenia organizacji" : "wyłącznie Twoje zgłoszenia")
+      </p>
+    </div>
+    @if (User.IsInRole(AppRoles.Requester))
+    {
+      <a class="btn btn-primary" asp-controller="Tickets" asp-action="Create">+ Nowe zgłoszenie</a>
+    }
+  </div>
+
+  <div class="kpi-grid">
+    <a class="kpi-card kpi-card-link" asp-controller="Tickets" asp-action="Index" asp-route-status="@((int)TicketStatus.New)">
+      <span class="badge badge-new">● Nowe</span>
+      <div class="kpi-value">@Model.NewCount</div>
+      <div class="kpi-action">Przejdź do nowych zgłoszeń →</div>
+    </a>
+
+    <a class="kpi-card kpi-card-link" asp-controller="Tickets" asp-action="Index" asp-route-status="@((int)TicketStatus.InProgress)">
+      <span class="badge badge-progress">◐ W realizacji</span>
+      <div class="kpi-value">@Model.InProgressCount</div>
+      <div class="kpi-action">Przejdź do spraw w realizacji →</div>
+    </a>
+
+    <a class="kpi-card kpi-card-link" asp-controller="Tickets" asp-action="Index" asp-route-status="@((int)TicketStatus.Resolved)">
+      <span class="badge badge-resolved">✓ Rozwiązane</span>
+      <div class="kpi-value">@Model.ResolvedCount</div>
+      <div class="kpi-action">Przejdź do spraw rozwiązanych →</div>
+    </a>
+  </div>
+</section>
