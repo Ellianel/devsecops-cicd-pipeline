@@ -4,8 +4,8 @@
 >
 > **Struktura badawcza DevSecOps w repozytorium:**
 > - **Punkt bazowy:** tag `baseline-v1.0.0` (commit `1edab60`, format `sha256`).
-> - **Potok bazowy (utwardzony — Faza 1):** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — przypinanie akcji po 40-znakowych SHA commitów, `persist-credentials: false`, minimalne uprawnienia `contents: read`, wyzwalanie także dla gałęzi badawczych `exp/**`.
-> - **Szablony badawcze:** [`badania/`](badania/README.md) (`katalog-przypadkow.csv`, `wyniki.csv`, `czasy.csv`).
+> - **Potok bazowy (utwardzony — Faza 1):** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) — przypinanie akcji po 40-znakowych SHA commitów (`actions/checkout` v7.0.1 z obsługą Git SHA-256 i Node.js 24, `actions/setup-dotnet` v6.1.0), `persist-credentials: false`, minimalne uprawnienia `contents: read`, flaga `-p:EnableSourceLink=false` dla `dotnet build` (obejście walidacji SHA-1 w `Microsoft.SourceLink.GitHub` bez modyfikowania kodu aplikacji), wyzwalanie także dla gałęzi badawczych `exp/**`. Zweryfikowany 3× na zielono (`50809405006-a1..a3`, commit `f585117`, mediana wykonania `61 s`).
+> - **Szablony badawcze:** [`badania/`](badania/README.md) — `czasy.csv` zawiera pierwsze 3 wstępne pomiary bazowe Fazy 1 (`bez_kontroli`), natomiast `katalog-przypadkow.csv` i `wyniki.csv` pozostają pustymi szablonami.
 > - **Polityka bezpieczeństwa i izolacja eksperymentów:** [`SECURITY.md`](SECURITY.md).
 >
 > ---
