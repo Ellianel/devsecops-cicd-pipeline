@@ -30,7 +30,7 @@ jobs:
         run: dotnet restore HelpDesk.sln --locked-mode
 
       - name: Zbuduj rozwiązanie
-        run: dotnet build HelpDesk.sln --no-restore --configuration Release
+        run: dotnet build HelpDesk.sln --no-restore --configuration Release -p:EnableSourceLink=false
 
       - name: Uruchom testy automatyczne
         run: dotnet test HelpDesk.sln --no-build --configuration Release --verbosity normal
